@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="d-flex justify-content-center align-items-center vh-100">
+    <div class="card p-4" style="width: 23rem">
+        <h3 class="w-100 text-center">Login</h3>
+        <form action="/dashboard" method="post">
+            <div class="mb-3">
+                <label for="cpf" class="form-label">CPF:</label>
+                <input type="number" placeholder="Seu CPF" id="cpf" name="cpf" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+            <p>Não tem uma conta? Crie <a href="/cadastrar">aqui</a></p>
+        </form>
+        <div th:if="${mensagemErro}" class="mt-2 text-danger text-center" style="font-size: .75rem">
+            <p th:text="${mensagemErro}"></p>
+        </div>
+    </div>
+</body>
+</html>
